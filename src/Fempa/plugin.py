@@ -54,7 +54,7 @@ class fempa(Screen):
 			except Exception:
 				print("jebiga gethtml")
 
-		html = gethtml("http://www.p4.no/section.aspx?id=443")
+		html = gethtml("http://www.p4.no/section.aspx?id=443") or ""  # Nothing is returned when the site cannot be reached.
 
 		files = re.compile(r'''"Id":([0-9]*?),"Path":"openP4PlayerModal\('clip', ([0-9]*?)\); return false;","Title":"(.*?)","MediaLinkText":"(.+?)"''', re.DOTALL).findall(html)
 
